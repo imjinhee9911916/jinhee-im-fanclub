@@ -47,5 +47,6 @@
 .news-card .news-thumb+h3{margin-top:4px}
 .modal-photo{border-radius:8px;overflow:hidden;background:#eef2e9;margin:22px 0 0}
 .modal-photo[hidden]{display:none}
-.modal-photo img{display:block;width:100%;height:auto}
+.modal-photo img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center 22%}
+.modal .text-link[hidden]{display:none}
 @media(max-width:700px){.gallery-video{height:auto;aspect-ratio:16/9}.gallery-video video{height:auto;aspect-ratio:16/9}}

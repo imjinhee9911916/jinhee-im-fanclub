@@ -2,7 +2,7 @@
   "meta": {
     "name": "임진희 프로 팬클럽",
     "tagline": "EVERY SWING, A NEW CHAPTER.",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
     "notice": "임진희 프로를 응원하는 비공식 팬 커뮤니티입니다. 선수 및 매니지먼트의 공식 운영 사이트가 아닙니다.",
     "instagram": "",
     "community": "",
@@ -189,6 +189,14 @@
     }
   ],
   "posts": [
+    {
+      "id": "p-2026-jinheeus-golf-day",
+      "category": "소식",
+      "date": "2026-12-05",
+      "title": "진희어스(JINHEE & US) 팬클럽 친선골프대회 및 송년회 — 익산 웅포CC에서 팬들과 함께한 하루",
+      "body": "2026년 12월 5일(토) 전북 익산 웅포컨트리클럽에서 '진희어스(JINHEE & US) 팬클럽 친선골프대회 및 송년회'가 열렸습니다. 임진희 프로가 대회장을 찾아 팬클럽 회원들과 한자리에 모였습니다.\n\n클럽하우스 앞에는 'JINHEE & US FANCLUB GOLF CHAMPIONSHIP 2026 — LPGA 임진희프로와 진희어스 팬클럽의 방문을 환영합니다 / 일자: 2026년 12월 5일 토요일 / 장소: 익산 웅포컨트리클럽' 환영 현수막이 걸렸고, 행사장 무대에는 '진희어스 친선골프대회 및 송년회' 배너가 마련됐습니다.\n\n임진희 프로는 마이크를 들고 인사말을 전하며 한 해 동안 함께 응원해 준 팬클럽 회원들에게 감사의 마음을 나눴습니다. 이어 잔을 들어 팬들과 건배하고, 대회에 함께한 회원들과 담소를 나누며 2026년을 마무리하는 시간을 보냈습니다.\n\n이날 행사 사진 5장과 라운드 현장 영상 1편을 아래 MOMENTS(사진·영상) 섹션에 담았습니다. 2026 시즌을 마친 뒤 임진희 프로와 진희어스 팬클럽이 함께한 오프시즌의 기록입니다.",
+      "image": "assets/photos/jinheeus_2026_photo_wall.jpg"
+    },
     {
       "id": "p-2027-schedule-preview",
       "category": "소식",
@@ -575,6 +583,60 @@
     }
   ],
   "gallery": [
+    {
+      "id": "g-2026-jinheeus-01",
+      "type": "photo",
+      "title": "'진희어스 친선골프대회 및 송년회' 환영 현수막 — 익산 웅포컨트리클럽",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_welcome_banner.jpg",
+      "link": "assets/photos/jinheeus_2026_welcome_banner.jpg",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
+    {
+      "id": "g-2026-jinheeus-02",
+      "type": "photo",
+      "title": "현수막 앞에서 팬클럽 회원들을 향해 인사하는 임진희 프로",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_photo_wall.jpg",
+      "link": "assets/photos/jinheeus_2026_photo_wall.jpg",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
+    {
+      "id": "g-2026-jinheeus-03",
+      "type": "photo",
+      "title": "마이크를 들고 손짓하며 인사말을 전하는 임진희 프로",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_speech.jpg",
+      "link": "assets/photos/jinheeus_2026_speech.jpg",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
+    {
+      "id": "g-2026-jinheeus-04",
+      "type": "photo",
+      "title": "잔을 들어 환하게 웃으며 팬들과 건배하는 순간",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_toast_smile.jpg",
+      "link": "assets/photos/jinheeus_2026_toast_smile.jpg",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
+    {
+      "id": "g-2026-jinheeus-05",
+      "type": "photo",
+      "title": "잔을 든 채 팬들과 이야기를 나누는 임진희 프로",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_toast_talk.jpg",
+      "link": "assets/photos/jinheeus_2026_toast_talk.jpg",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
+    {
+      "id": "g-2026-jinheeus-video",
+      "type": "video",
+      "title": "2026 진희어스 친선골프대회 라운드 현장 — 웅포CC 티샷",
+      "date": "2026-12-05",
+      "image": "assets/photos/jinheeus_2026_video_poster.jpg",
+      "link": "assets/videos/jinheeus_2026_golf_day.mp4",
+      "credit": "2026.12.5 진희어스 친선골프대회 및 송년회 (익산 웅포CC)"
+    },
     {
       "id": "g-new-1",
       "type": "photo",
@@ -1533,6 +1595,26 @@
           "url": "https://www.lpga.com/athletes/jin-hee-im/100380/overview"
         }
       ]
+    },
+    {
+      "id": "h-2026-jinheeus",
+      "era": "2024–2026",
+      "year": "2026",
+      "date": "12.05",
+      "title": "진희어스 팬클럽 친선골프대회 및 송년회, 팬들과 함께한 오프시즌",
+      "summary": "시즌을 마친 뒤 12월 5일 익산 웅포컨트리클럽에서 열린 '진희어스(JINHEE & US) 팬클럽 친선골프대회 및 송년회'에 참석해 팬클럽 회원들과 한자리에 모였다. 마이크를 들고 인사말을 전하고, 잔을 들어 건배하며 한 해를 함께 마무리했다.",
+      "points": [
+        "2026.12.5(토) 익산 웅포컨트리클럽 · 진희어스 팬클럽 친선골프대회 및 송년회",
+        "마이크 인사와 건배로 팬클럽 회원들과 2026년 마무리",
+        "현장 사진 5장·영상 1편 홈페이지 MOMENTS에 기록"
+      ],
+      "tags": [
+        "팬클럽 행사",
+        "송년회",
+        "익산 웅포CC"
+      ],
+      "image": "assets/photos/jinheeus_2026_toast_smile.jpg",
+      "imageCredit": "2026.12.5 진희어스 친선골프대회 및 송년회 (팬클럽 아카이브)"
     }
   ]
 }

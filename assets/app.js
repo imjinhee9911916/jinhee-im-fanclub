@@ -37,8 +37,19 @@ function renderGallery(){
  $$('[data-gallery-filter]').forEach(b=>b.onclick=()=>{galleryFilter=b.dataset.galleryFilter;renderGallery();});
  galleryShown=(data.gallery||[]).filter(x=>(galleryFilter==='전체'||galleryCat(x)===galleryFilter)&&(!galleryQuery||[x.title,x.credit,x.date].join(' ').toLowerCase().includes(galleryQuery)));
  $('#gallery-counter').textContent='사진 '+(data.gallery||[]).filter(x=>x.type==='photo').length+'장 · 표시 '+galleryShown.length+'개';
- grid.innerHTML=galleryShown.length?galleryShown.map((x,i)=>x.type==='photo'?'<button type="button" class="gallery-photo-button" data-gallery-index="'+i+'">'+galleryItem(x).replace(/^<a /,'<div ').replace(/<\/a>$/,'</div>').replace(/target="_blank" rel="noopener noreferrer" href="[^"]*"/,'')+'</button>':galleryItem(x)).join(''):'<div class="empty">검색 결과가 없습니다.</div>';
- $$('[data-gallery-index]').forEach(b=>b.onclick=()=>showGallery(Number(b.dataset.galleryIndex)));
+ grid.innerHTML=galleryShown.length ? galleryShown.map((x,i)=>
+   x.type==='photo'
+     ? galleryItem(x).replace('class="gallery-card"','class="gallery-card gallery-photo-link" data-gallery-index="'+i+'"')
+     : galleryItem(x)
+ ).join('') : '<div class="empty">검색 결과가 없습니다.</div>';
+ // Real image links remain usable even when the lightbox JavaScript fails.
+ grid.querySelectorAll('a.gallery-photo-link').forEach(a=>{
+   a.addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+     e.preventDefault();
+     showGallery(Number(a.dataset.galleryIndex));
+   });
+ });
 }
 function prepareGalleryViewer(){
  if($('#gallery-viewer'))return;const el=document.createElement('div');el.id='gallery-viewer';el.className='gallery-viewer';el.hidden=true;el.innerHTML='<div class="gallery-viewer-dialog" role="dialog" aria-modal="true" aria-label="사진 확대보기"><button id="gallery-close" type="button" aria-label="닫기">✕</button><div class="gallery-viewer-stage"><button id="gallery-prev" type="button" aria-label="이전">‹</button><img id="gallery-large" alt=""><button id="gallery-next" type="button" aria-label="다음">›</button></div><div class="gallery-viewer-info"><div><small id="gallery-count"></small><h3 id="gallery-title"></h3><p id="gallery-credit"></p></div><a id="gallery-original" target="_blank" rel="noopener noreferrer">원본 보기 ↗</a></div></div>';document.body.appendChild(el);$('#gallery-close').onclick=closeGallery;$('#gallery-prev').onclick=()=>shiftGallery(-1);$('#gallery-next').onclick=()=>shiftGallery(1);el.onclick=e=>{if(e.target===el)closeGallery();};document.addEventListener('keydown',e=>{if(el.hidden)return;if(e.key==='Escape')closeGallery();if(e.key==='ArrowLeft')shiftGallery(-1);if(e.key==='ArrowRight')shiftGallery(1);});

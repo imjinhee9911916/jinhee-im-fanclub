@@ -86,3 +86,18 @@
 .gallery-source-cover small{color:#bfd5c4;margin-top:12px;font-size:11px;z-index:1}
 .gallery-source-cta{display:inline-block;margin-top:10px;color:#d6f47e;font-size:12px;font-weight:800}
 .gallery-source-card:hover .gallery-source-cover strong{color:#d6f47e}
+
+/* Early life stories (verified interview facts, no unlicensed childhood pictures) */
+.roots-section{background:#eef3e9}
+.early-years-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.early-year-card{background:#fff;border:1px solid #dce7d9;border-radius:16px;padding:30px;position:relative;min-width:0}
+.early-year-number{font-weight:900;font-size:48px;line-height:1;color:#e2ecd8;position:absolute;right:25px;top:23px}
+.early-year-period{font-size:11px;letter-spacing:.1em;color:#789664;font-weight:800;margin-bottom:13px}
+.early-year-stage{font-size:11px;background:#dff3c7;color:#28513b;border-radius:20px;font-weight:800;padding:6px 12px}
+.early-year-card small{display:block;margin:18px 0 4px;color:#708478;font-size:12px}
+.early-year-card h3{font-size:22px;letter-spacing:-.04em;margin:8px 0 12px}
+.early-year-card p{font-size:13px;line-height:2;color:#526c5e;margin:0}
+.early-year-card ul{padding-left:18px;font-size:12px;line-height:1.9;color:#3d6247}
+.early-year-card a{font-size:12px;font-weight:800;color:#2f703d;text-decoration:underline;text-underline-offset:4px}
+.early-years-note{margin-top:20px;color:#5e7666;font-size:12px;line-height:1.8}
+@media(max-width:700px){.early-years-grid{grid-template-columns:1fr}.early-year-card{padding:25px}.early-year-card h3{font-size:20px}}

@@ -50,3 +50,26 @@
 .modal-photo img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center 22%}
 .modal .text-link[hidden]{display:none}
 @media(max-width:700px){.gallery-video{height:auto;aspect-ratio:16/9}.gallery-video video{height:auto;aspect-ratio:16/9}}
+
+/* Fan gallery controls and photo viewer */
+.gallery-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 25px}
+.gallery-filter-list{display:flex;gap:7px;flex-wrap:wrap}
+.gallery-filter-list button{background:transparent;border:1px solid #819b8b;border-radius:28px;color:#eef8eb;font-size:12px;font-weight:800;padding:10px 14px}
+.gallery-filter-list button.active{background:#d6f47e;border-color:#d6f47e;color:#0e2922}
+.gallery-search{border:1px solid #819b8b;border-radius:30px;color:white;padding:8px 13px}
+.gallery-search input{background:transparent;color:white;border:0;outline:none;width:130px;font-size:12px}
+.gallery-search input::placeholder{color:#b5cbb9}.gallery-counter{font-size:11px;color:#d6f47e}
+.gallery-photo-button{border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:zoom-in}
+.gallery-photo-button .gallery-card{height:100%}
+.gallery-viewer{position:fixed;z-index:450;inset:0;background:#03150ff0;display:flex;align-items:center;justify-content:center;padding:18px}
+.gallery-viewer[hidden]{display:none}
+.gallery-viewer-dialog{width:min(1050px,100%);max-height:93vh;position:relative;color:white}
+#gallery-close{position:absolute;right:0;top:-38px;background:none;border:0;color:white;font-size:26px}
+.gallery-viewer-stage{height:min(72vh,700px);position:relative;display:flex;align-items:center;justify-content:center;background:#0b251d}
+.gallery-viewer-stage img{height:100%;max-width:100%;object-fit:contain}
+#gallery-prev,#gallery-next{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:#09241ba8;border:0;color:white;font-size:42px;width:44px;height:60px}
+#gallery-prev{left:0}#gallery-next{right:0}
+.gallery-viewer-info{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:15px}
+.gallery-viewer-info small,.gallery-viewer-info a{color:#d6f47e;font-size:12px}
+.gallery-viewer-info h3{font-size:19px;margin:6px 0}.gallery-viewer-info p{font-size:11px;color:#b1cdb8;margin:0}
+@media(max-width:700px){.gallery-viewer-stage{height:65vh}.gallery-viewer-info h3{font-size:15px}}

@@ -73,3 +73,16 @@
 .gallery-viewer-info small,.gallery-viewer-info a{color:#d6f47e;font-size:12px}
 .gallery-viewer-info h3{font-size:19px;margin:6px 0}.gallery-viewer-info p{font-size:11px;color:#b1cdb8;margin:0}
 @media(max-width:700px){.gallery-viewer-stage{height:65vh}.gallery-viewer-info h3{font-size:15px}}
+
+/* Historical photo archive: year picker and rights-respecting source cards */
+.gallery-year{display:flex;gap:8px;align-items:center;color:#dce9df;font-size:12px;font-weight:700;border:1px solid #819b8b;border-radius:30px;padding:7px 12px}
+.gallery-year select{border:0;background:#214b3a;color:#fff;border-radius:14px;padding:5px 8px;font:inherit;max-width:135px}
+.gallery-source-card .gallery-image{background:radial-gradient(circle at 90% 10%,#688d69 0%,#244a3e 42%,#0b2a22 100%)}
+.gallery-source-cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;width:100%;height:100%;padding:20px 22px;overflow:hidden}
+.gallery-source-cover:before{content:'J';position:absolute;right:18px;top:-40px;font-size:230px;font-weight:900;color:#d6f47e17;line-height:1}
+.gallery-source-cover strong{font-size:31px;line-height:1;font-weight:900;letter-spacing:-.06em;color:#ecf8ed;z-index:1}
+.gallery-source-year{font-size:13px;letter-spacing:.15em;color:#d6f47e;margin-bottom:10px;font-weight:800;z-index:1}
+.gallery-source-icon{position:absolute;right:20px;bottom:20px;font-size:29px;color:#d6f47e}
+.gallery-source-cover small{color:#bfd5c4;margin-top:12px;font-size:11px;z-index:1}
+.gallery-source-cta{display:inline-block;margin-top:10px;color:#d6f47e;font-size:12px;font-weight:800}
+.gallery-source-card:hover .gallery-source-cover strong{color:#d6f47e}

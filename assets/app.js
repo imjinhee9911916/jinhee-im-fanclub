@@ -25,18 +25,29 @@ function renderNews(){const q=($('#search-news').value||'').trim().toLowerCase()
 function openPost(id){const p=(data.posts||[]).find(x=>x.id===id);if(!p)return;$('#modal-category').textContent=p.category;$('#modal-title').textContent=p.title;$('#modal-date').textContent=fmtDate(p.date);$('#modal-body').textContent=p.body;const ph=$('#modal-photo'),pimg=safeUrl(p.image);if(ph){const pimgEl=ph.querySelector('img');if(pimg){pimgEl.src=pimg;pimgEl.alt=p.title||'';ph.hidden=false;}else{ph.hidden=true;}}const a=$('#modal-source');a.hidden=!safeUrl(p.source);if(!a.hidden)a.href=safeUrl(p.source);$('#article-modal').hidden=false;document.body.style.overflow='hidden';}
 function closePost(){$('#article-modal').hidden=true;document.body.style.overflow='';}
 const isVideoFile=u=>/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u||'');
-function galleryItem(x){const img=safeUrl(x.image),link=safeUrl(x.link),title=escapeHtml(x.title),desc=`<div class="gallery-description"><small>${escapeHtml(x.type==='video'?'VIDEO':'PHOTO')} · ${fmtDate(x.date)}</small><h3>${title}</h3><p>${escapeHtml(x.credit)}</p></div>`;if(x.type==='video'&&link.startsWith('assets/')&&isVideoFile(link))return `<div class="gallery-card"><div class="gallery-image gallery-video"><video controls playsinline preload="metadata"${img?` poster="${escapeHtml(img)}"`:''} src="${escapeHtml(link)}"></video></div>${desc}</div>`;return `<a class="gallery-card" target="_blank" rel="noopener noreferrer" href="${escapeHtml(link)}"><div class="gallery-image">${img?`<img loading="lazy" src="${escapeHtml(img)}" alt="${title}">`:`<div class="gallery-placeholder">J✦</div>`}${x.type==='video'?'<span class="play">▶</span>':''}</div>${desc}</a>`;}
-let galleryFilter='전체',galleryQuery='',galleryShown=[],galleryCurrent=0;
+function galleryItem(x){
+ const img=safeUrl(x.image),link=safeUrl(x.link),title=escapeHtml(x.title),year=String(x.date||'').slice(0,4);
+ const sourceOnly=x.type==='photo'&&!img;
+ const desc='<div class="gallery-description"><small>'+escapeHtml(x.type==='video'?'VIDEO':sourceOnly?'PHOTO SOURCE':'PHOTO')+' · '+fmtDate(x.date)+'</small><h3>'+title+'</h3><p>'+escapeHtml(x.credit)+'</p>'+(sourceOnly?'<span class="gallery-source-cta">원본 사진 페이지 보기 ↗</span>':'')+'</div>';
+ if(x.type==='video'&&link.startsWith('assets/')&&isVideoFile(link))return '<div class="gallery-card"><div class="gallery-image gallery-video"><video controls playsinline preload="metadata"'+(img?' poster="'+escapeHtml(img)+'"':'')+' src="'+escapeHtml(link)+'"></video></div>'+desc+'</div>';
+ return '<a class="gallery-card'+(sourceOnly?' gallery-source-card':'')+'" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(link)+'"><div class="gallery-image">'+(img?'<img loading="lazy" src="'+escapeHtml(img)+'" alt="'+title+'">':sourceOnly?'<div class="gallery-source-cover"><span class="gallery-source-year">'+escapeHtml(year)+'</span><span class="gallery-source-icon">↗</span><strong>ARCHIVE<br>PHOTO</strong><small>출처에서 사진 보기</small></div>':'<div class="gallery-placeholder">J✦</div>')+(x.type==='video'?'<span class="play">▶</span>':'')+'</div>'+desc+'</a>';
+}
+let galleryFilter='전체',galleryYear='전체 연도',galleryQuery='',galleryShown=[],galleryCurrent=0;
 const galleryCats=['전체','미소·귀여움','경기·스윙','우승·세리머니','영상'];
 function galleryCat(x){if(x.type==='video')return '영상';let t=(x.title||'')+' '+(x.image||'');if(/우승|세리머니|버디|파이팅|주먹|챔피언|fist|somi|championship|ceremony/i.test(t))return '우승·세리머니';if(/미소|웃|볼콕|화보|프로필|브이|손인사|친근|sunshine|smile|cheek|pink|closeup|wave|greeting|instagram|studio|fullbody|peace|scorecard/i.test(t))return '미소·귀여움';return '경기·스윙';}
 function renderGallery(){
  let grid=$('#gallery-grid');if(!grid)return;
  let tools=$('#gallery-tools');
- if(!tools){tools=document.createElement('div');tools.id='gallery-tools';tools.className='gallery-tools';tools.innerHTML='<div id="gallery-filter-list" class="gallery-filter-list"></div><label class="gallery-search">⌕ <input id="gallery-search-input" type="search" placeholder="사진 검색" aria-label="사진 검색"></label><span id="gallery-counter" class="gallery-counter"></span>';grid.parentNode.insertBefore(tools,grid);$('#gallery-search-input').oninput=e=>{galleryQuery=e.target.value.trim().toLowerCase();renderGallery();};}
+ if(!tools){tools=document.createElement('div');tools.id='gallery-tools';tools.className='gallery-tools';tools.innerHTML='<div id="gallery-filter-list" class="gallery-filter-list"></div><label class="gallery-year">연도 <select id="gallery-year-select" aria-label="사진 촬영 연도"></select></label><label class="gallery-search">⌕ <input id="gallery-search-input" type="search" placeholder="사진 검색" aria-label="사진 검색"></label><span id="gallery-counter" class="gallery-counter"></span>';grid.parentNode.insertBefore(tools,grid);$('#gallery-search-input').oninput=e=>{galleryQuery=e.target.value.trim().toLowerCase();renderGallery();};}
+ const years=['전체 연도',...Array.from(new Set((data.gallery||[]).map(x=>String(x.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))).sort().reverse()];
+ const yearSelect=$('#gallery-year-select');
+ yearSelect.innerHTML=years.map(y=>'<option value="'+escapeHtml(y)+'">'+escapeHtml(y)+'</option>').join('');
+ yearSelect.value=years.includes(galleryYear)?galleryYear:'전체 연도';
+ yearSelect.onchange=e=>{galleryYear=e.target.value;renderGallery();};
  $('#gallery-filter-list').innerHTML=galleryCats.map(cat=>'<button type="button" class="'+(galleryFilter===cat?'active':'')+'" data-gallery-filter="'+escapeHtml(cat)+'">'+escapeHtml(cat)+'</button>').join('');
  $$('[data-gallery-filter]').forEach(b=>b.onclick=()=>{galleryFilter=b.dataset.galleryFilter;renderGallery();});
- galleryShown=(data.gallery||[]).filter(x=>(galleryFilter==='전체'||galleryCat(x)===galleryFilter)&&(!galleryQuery||[x.title,x.credit,x.date].join(' ').toLowerCase().includes(galleryQuery)));
- $('#gallery-counter').textContent='사진 '+(data.gallery||[]).filter(x=>x.type==='photo').length+'장 · 표시 '+galleryShown.length+'개';
+ galleryShown=(data.gallery||[]).filter(x=>(galleryFilter==='전체'||galleryCat(x)===galleryFilter)&&(galleryYear==='전체 연도'||String(x.date||'').slice(0,4)===galleryYear)&&(!galleryQuery||[x.title,x.credit,x.date].join(' ').toLowerCase().includes(galleryQuery)));
+ $('#gallery-counter').textContent='사이트 사진 '+(data.gallery||[]).filter(x=>x.type==='photo'&&safeUrl(x.image)).length+'장 · 외부 사진 자료 '+(data.gallery||[]).filter(x=>x.type==='photo'&&!safeUrl(x.image)).length+'건 · 표시 '+galleryShown.length+'개';
  grid.innerHTML=galleryShown.length ? galleryShown.map((x,i)=>
    x.type==='photo' && safeUrl(x.image)
      ? galleryItem(x).replace('class="gallery-card"','class="gallery-card gallery-photo-link" data-gallery-index="'+i+'"')

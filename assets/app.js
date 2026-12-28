@@ -38,7 +38,7 @@ function renderGallery(){
  galleryShown=(data.gallery||[]).filter(x=>(galleryFilter==='전체'||galleryCat(x)===galleryFilter)&&(!galleryQuery||[x.title,x.credit,x.date].join(' ').toLowerCase().includes(galleryQuery)));
  $('#gallery-counter').textContent='사진 '+(data.gallery||[]).filter(x=>x.type==='photo').length+'장 · 표시 '+galleryShown.length+'개';
  grid.innerHTML=galleryShown.length ? galleryShown.map((x,i)=>
-   x.type==='photo'
+   x.type==='photo' && safeUrl(x.image)
      ? galleryItem(x).replace('class="gallery-card"','class="gallery-card gallery-photo-link" data-gallery-index="'+i+'"')
      : galleryItem(x)
  ).join('') : '<div class="empty">검색 결과가 없습니다.</div>';
